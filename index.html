@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CERTIFICATION ENGINE — Project Overview (Master)</title>
+<style>
+  :root{
+    --bg:#f6f8fc;
+    --card:#ffffff;
+    --ink:#0f172a;
+    --muted:#475569;
+    --line:#e2e8f0;
+    --primary:#1e3a8a;
+    --accent:#2563eb;
+    --danger:#dc2626;
+    --ok:#16a34a;
+    --warn:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family: Tahoma, Arial, sans-serif;
+    line-height:1.9; font-size:18px;
+  }
+  header{
+    position:sticky; top:0; z-index:10;
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    color:#fff; padding:16px 18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+  }
+  header .title{font-size:22px; font-weight:800;}
+  header .sub{opacity:.9; font-size:14px; margin-top:4px}
+  .wrap{max-width:1100px; margin:18px auto; padding:0 14px 40px}
+  .grid{display:grid; gap:14px}
+  @media(min-width:980px){ .grid.two{grid-template-columns: 1.1fr .9fr} }
+  .card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:14px; padding:16px 16px;
+    box-shadow:0 6px 18px rgba(15,23,42,.06);
+  }
+  h2{margin:0 0 10px 0; font-size:20px; color:var(--primary)}
+  h3{margin:14px 0 8px 0; font-size:18px}
+  p{margin:0 0 10px 0; color:var(--muted)}
+  ul{margin:8px 0 0 0; padding:0 22px}
+  li{margin:6px 0; color:var(--ink)}
+  .pill{display:inline-block; padding:4px 10px; border-radius:999px; font-size:13px; border:1px solid var(--line); background:#fff; color:var(--muted)}
+  .pill.ok{border-color:rgba(22,163,74,.25); background:rgba(22,163,74,.08); color:var(--ok)}
+  .pill.warn{border-color:rgba(245,158,11,.25); background:rgba(245,158,11,.10); color:#92400e}
+  .pill.danger{border-color:rgba(220,38,38,.25); background:rgba(220,38,38,.10); color:var(--danger)}
+  .kvs{display:grid; grid-template-columns: 160px 1fr; gap:10px 12px; margin-top:10px}
+  .kvs div:nth-child(odd){color:var(--muted)}
+  .hr{height:1px; background:var(--line); margin:14px 0}
+  code, pre{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace}
+  pre{
+    background:#0b1020; color:#e5e7eb;
+    border-radius:12px; padding:12px 12px; overflow:auto;
+    border:1px solid rgba(255,255,255,.08);
+    direction:ltr; text-align:left; line-height:1.55; font-size:13px;
+  }
+  .note{
+    border-right:6px solid var(--danger);
+    background:rgba(220,38,38,.06);
+    padding:12px 12px; border-radius:12px;
+  }
+  .okbox{
+    border-right:6px solid var(--ok);
+    background:rgba(22,163,74,.06);
+    padding:12px 12px; border-radius:12px;
+  }
+  .warnbox{
+    border-right:6px solid var(--warn);
+    background:rgba(245,158,11,.10);
+    padding:12px 12px; border-radius:12px;
+  }
+  .checklist label{display:flex; gap:10px; align-items:flex-start; margin:8px 0; cursor:pointer}
+  .checklist input{transform:scale(1.2); margin-top:4px}
+  .muted{color:var(--muted)}
+  .small{font-size:14px}
+  .toc a{color:var(--primary); text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  .btnrow{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+  button{
+    border:none; border-radius:10px; padding:10px 12px;
+    background:var(--primary); color:#fff; cursor:pointer; font-size:15px;
+  }
+  button.secondary{background:#0f172a}
+  button.ghost{background:#fff; color:var(--primary); border:1px solid var(--line)}
+  textarea{
+    width:100%; min-height:120px; border-radius:12px;
+    border:1px solid var(--line); padding:10px; font-size:14px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">CERTIFICATION ENGINE — Master Project Overview</div>
+  <div class="sub">Version: 1.0 • Architecture: Injection + Multi-Page • Verification: CERT_V3_STRONG • آخر تحديث: 2026-02-17 (Asia/Riyadh)</div>
+</header>
+
+<div class="wrap">
+
+  <div class="card toc">
+    <h2>فهرس سريع</h2>
+    <ul>
+      <li><a href="#vision">الرؤية والهدف</a></li>
+      <li><a href="#arch">المعمارية والهيكل</a></li>
+      <li><a href="#policies">السياسات الحاكمة</a></li>
+      <li><a href="#deliverables">مخرجات النظام</a></li>
+      <li><a href="#status">أين نحن الآن</a></li>
+      <li><a href="#gates">بوابات الجودة</a></li>
+      <li><a href="#workflow">تدفق العمل خطوة بخطوة</a></li>
+      <li><a href="#agents">خطة الوكلاء (OpenCode) — اختيار صعبة عادلة</a></li>
+      <li><a href="#files">الملفات الأساسية المطلوبة</a></li>
+      <li><a href="#next">الخطة القادمة قبل Phase 1</a></li>
+    </ul>
+  </div>
+
+  <section id="vision" class="card">
+    <h2>الرؤية والهدف</h2>
+    <div class="kvs">
+      <div>هدف النظام</div><div>آلة إنتاج شهادات احترافية Offline تعمل على GitHub Pages، تركّز على الفهم لا الحفظ.</div>
+      <div>مصادر الإدخال</div><div>منهج (PDF/DOCX/PPTX/Transcript) + بنك أسئلة (إن وجد).</div>
+      <div>المبدأ</div><div>لا سؤال “داخل نماذج الاحتراف” بدون دليل صريح من المنهج (CERT_V3_STRONG).</div>
+      <div>مخرجات رئيسية</div><div>Study Pages + Model Engine + Dashboard + Coverage/QA Reports.</div>
+    </div>
+    <div class="hr"></div>
+    <div class="okbox">
+      <b>قرار ثابت:</b> نماذج الاحتراف PRO-01 و PRO-02 تكون <b>صعبة عادلة</b> وضمن المنهج فقط (No external knowledge).
+    </div>
+  </section>
+
+  <section id="arch" class="card">
+    <h2>المعمارية والهيكل (نهائي)</h2>
+    <p>Multi-Page + Injection-only. ملف البيانات الأساسي DATA_CONTRACT.json في الجذر.</p>
+    <pre>
+/
+├── index.html
+├── DATA_CONTRACT.json
+├── study/
+│   ├── unit-01.html
+│   ├── unit-02.html
+│   └── ...
+├── models/
+│   └── model.html
+├── data/
+│   ├── trace_map.json
+│   ├── forms.json
+│   ├── unverified.json
+│   └── theme.json
+├── reports/
+│   ├── coverage_report.json
+│   ├── coverage_report.html
+│   └── qa_report.md
+└── DOC/
+    ├── SYSTEM_STRUCTURE.md
+    ├── SYSTEM_RULEBOOK.md
+    ├── TRACE_MAP_SCHEMA.md
+    ├── FORMS_SCHEMA.md
+    ├── forms.schema.json
+    ├── PRO_POLICY.md
+    ├── MASTER_PROMPTS.md
+    └── STEP_BY_STEP.md
+    </pre>
+    <div class="warnbox">
+      <b>ملاحظة:</b> لا نغيّر DATA_CONTRACT بدون Version Bump (Major لأي تغيير كاسر: rename/type/required).
+    </div>
+  </section>
+
+  <section id="policies" class="card">
+    <h2>السياسات الحاكمة (Governance)</h2>
+    <ul>
+      <li><b>Injection-only Policy:</b> أي تعديل محتوى يتم عبر Blocks/Injection مع QA بعده.</li>
+      <li><b>CERT_V3_STRONG:</b> Verified = Evidence (200–500 chars) + Locator typed + Study Anchor + تبرير صحيح/خطأ لكل خيار.</li>
+      <li><b>Coverage Rules:</b> يعتمد فقط على VERIFIED NON-SCENARIO؛ Scenario اختياري ولا يدخل في Coverage.</li>
+      <li><b>Reverse Index:</b> يظهر فقط عند وجود أسئلة؛ يعرض Question ID + Scenario Badge فقط (بدون Difficulty).</li>
+      <li><b>PRO Models:</b> تخضع لـ DOC/PRO_POLICY.md + يجب أن يطابق data/forms.json ملف DOC/forms.schema.json.</li>
+      <li><b>Manual Edit Ban:</b> forms.json لا يُعدّل يدويًا بعد التوليد؛ أي تعديل يدوي = إعادة تحقق كاملة.</li>
+    </ul>
+  </section>
+
+  <section id="deliverables" class="card">
+    <h2>مخرجات النظام (Outputs)</h2>
+    <div class="grid two">
+      <div class="card" style="margin:0">
+        <h3>Student Layer</h3>
+        <ul>
+          <li>study/unit-XX.html (محتوى منهجي + تنبيهات)</li>
+          <li>models/model.html (Form Selector + Exam Engine)</li>
+          <li>index.html (Dashboard)</li>
+        </ul>
+      </div>
+      <div class="card" style="margin:0">
+        <h3>Dev Layer</h3>
+        <ul>
+          <li>data/trace_map.json (Verified/Unverified mapping)</li>
+          <li>data/unverified.json (مراجعة)</li>
+          <li>reports/coverage_report.*</li>
+          <li>reports/qa_report.md (GO/NO-GO)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="status" class="card">
+    <h2>أين نحن الآن (Status)</h2>
+    <div class="kvs">
+      <div>المعمارية</div><div><span class="pill ok">Locked</span> Multi-Page + Injection-only</div>
+      <div>DATA_CONTRACT</div><div><span class="pill ok">Production</span> موجود في Root</div>
+      <div>V3 Policy</div><div><span class="pill ok">STRONG</span> مثبت</div>
+      <div>PRO Governance</div><div><span class="pill ok">Ready</span> forms.schema.json + PRO_POLICY.md + SYSTEM_RULEBOOK updated</div>
+      <div>Theme</div><div><span class="pill ok">Stable</span> data/theme.json</div>
+      <div>الخطوة التالية</div><div><span class="pill warn">Pending</span> مراجعة قبل Phase 1 ثم استخراج anchors.json</div>
+    </div>
+    <div class="hr"></div>
+    <div class="note">
+      <b>قاعدة أمان:</b> لا نبدأ Phase 1 قبل مرور مراجعة سريعة “قبل البدء” (Checkpoints) حتى لا تضيع ساعات العمل.
+    </div>
+  </section>
+
+  <section id="gates" class="card">
+    <h2>بوابات الجودة (Quality Gates)</h2>
+    <div class="grid two">
+      <div class="card" style="margin:0">
+        <h3>Gate A — Schema</h3>
+        <ul>
+          <li>data/forms.json يطابق DOC/forms.schema.json</li>
+          <li>أي إخفاق = NO-GO</li>
+        </ul>
+      </div>
+      <div class="card" style="margin:0">
+        <h3>Gate B — V3 Strong</h3>
+        <ul>
+          <li>داخل PRO: Missing Evidence = 0</li>
+          <li>Duplicate IDs = 0</li>
+          <li>Locator typed موجود</li>
+        </ul>
+      </div>
+      <div class="card" style="margin:0">
+        <h3>Gate C — PRO Distribution</h3>
+        <ul>
+          <li>total_questions = 50</li>
+          <li>TRICK ≥ 18</li>
+          <li>SCENARIO ≥ 15</li>
+        </ul>
+      </div>
+      <div class="card" style="margin:0">
+        <h3>Gate D — QA Report</h3>
+        <ul>
+          <li>qa_report.md = GO</li>
+          <li>Critical Issues = 0</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" class="card">
+    <h2>تدفق العمل خطوة بخطوة (Workflow)</h2>
+    <ol>
+      <li><b>Phase 0 — Setup:</b> تثبيت Governance (تم ✅).</li>
+      <li><b>Phase 1 — Anchors:</b> استخراج تقسيم رسمي + مفاهيم → <code>data/anchors.json</code> + 3 تقارير (AR/Bilingual/EN).</li>
+      <li><b>Phase 2 — Normalize Bank:</b> تطبيع بنك الأسئلة → <code>data/questions.draft.json</code> + تقارير جودة (تكرار/نقص خيارات).</li>
+      <li><b>Phase 3 — V3 Verify:</b> توليد <code>data/trace_map.json</code> و <code>data/unverified.json</code> + QA.</li>
+      <li><b>Phase 4 — Build PRO:</b> توليد PRO-01/PRO-02 وفق <code>PRO_POLICY</code> + <code>forms.schema.json</code>.</li>
+      <li><b>Phase 5 — Pages:</b> بناء/حقن Study + Model + Dashboard ثم End-to-End test.</li>
+    </ol>
+  </section>
+
+  <section id="agents" class="card">
+    <h2>خطة الوكلاء (OpenCode) — صعبة عادلة ضمن المنهج</h2>
+    <p class="muted">هذه الخطة “مرنة”: تعمل حتى لو لم تستخدم OpenCode دائمًا. الهدف تحديد الأدوار بوضوح.</p>
+    <div class="grid two">
+      <div class="card" style="margin:0">
+        <h3>Zen (GLM-4.7)</h3>
+        <ul>
+          <li><b>Extractor:</b> استخراج anchors وهيكلة المنهج بسرعة</li>
+          <li><b>Normalizer:</b> تنظيف بنك الأسئلة وتحويله JSON</li>
+          <li><b>Draft Writer:</b> صياغة أولية لسيناريوهات قصيرة (بدون تحقق)</li>
+        </ul>
+      </div>
+      <div class="card" style="margin:0">
+        <h3>OpenAI</h3>
+        <ul>
+          <li><b>Policy Guardian:</b> V3 Strong Verification (Evidence/Locator/Explanations)</li>
+          <li><b>PRO Builder:</b> بناء PRO-01/PRO-02 بالتوزيع المطلوب (TRICK/SCENARIO/Mixed)</li>
+          <li><b>QA Judge:</b> تدقيق نهائي + GO/NO-GO</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hr"></div>
+    <div class="warnbox">
+      <b>قاعدة “صعبة عادلة”:</b> TRICK يعتمد على قيد/استثناء/فرق مصطلحي من المنهج. ممنوع تلاعب لغوي أو معلومات خارج النص.
+    </div>
+  </section>
+
+  <section id="files" class="card">
+    <h2>الملفات الأساسية المطلوبة (Checklist)</h2>
+    <div class="checklist">
+      <label><input type="checkbox" /> DATA_CONTRACT.json (Root)</label>
+      <label><input type="checkbox" /> DOC/SYSTEM_RULEBOOK.md</label>
+      <label><input type="checkbox" /> DOC/PRO_POLICY.md</label>
+      <label><input type="checkbox" /> DOC/forms.schema.json</label>
+      <label><input type="checkbox" /> data/theme.json</label>
+      <label><input type="checkbox" /> المنهج (PDF/DOCX/PPTX) داخل مجلد مصادر (اختياري)</label>
+      <label><input type="checkbox" /> بنك الأسئلة (TXT/DOCX) داخل مجلد مصادر (اختياري)</label>
+    </div>
+    <div class="btnrow">
+      <button class="ghost" onclick="copyChecklist()">نسخ قائمة الملفات</button>
+      <button class="secondary" onclick="exportSummary()">تصدير ملخص (نص)</button>
+    </div>
+    <textarea id="out" placeholder="سيظهر هنا نص التصدير..."></textarea>
+    <p class="small muted">ملاحظة: هذه الصفحة Offline ولا تستخدم أي تخزين. النسخ يتم للـClipboard فقط.</p>
+  </section>
+
+  <section id="next" class="card">
+    <h2>الخطة القادمة قبل Phase 1 (جلسة مراجعة)</h2>
+    <ol>
+      <li>فتح SYSTEM_RULEBOOK والتأكد من وجود قسم PRO Model Governance.</li>
+      <li>تأكد أن DOC/forms.schema.json و DOC/PRO_POLICY.md موجودان.</li>
+      <li>تحديد مصادر الإدخال للشهادة الأولى: (منهج + بنك أسئلة + أي ملحق).</li>
+      <li>تشغيل Phase 1 لاستخراج anchors.json.</li>
+    </ol>
+    <div class="okbox">
+      <b>أول أمر عند العودة:</b> ابدأ Phase 1
+    </div>
+  </section>
+
+</div>
+
+<script>
+function copyChecklist(){
+  const items = [
+    "DATA_CONTRACT.json (Root)",
+    "DOC/SYSTEM_RULEBOOK.md",
+    "DOC/PRO_POLICY.md",
+    "DOC/forms.schema.json",
+    "data/theme.json",
+    "Curriculum source (PDF/DOCX/PPTX)",
+    "Question Bank source (TXT/DOCX)"
+  ];
+  navigator.clipboard.writeText(items.map(x=>"- "+x).join("\n"));
+  alert("تم نسخ قائمة الملفات.");
+}
+
+function exportSummary(){
+  const text = [
+    "CERTIFICATION ENGINE — Master Summary",
+    "Version: 1.0 | Architecture: Injection + Multi-Page | Verification: CERT_V3_STRONG",
+    "",
+    "STATUS: Governance locked (Schema + Policy).",
+    "NEXT: Review session then run Phase 1 (anchors.json).",
+    "",
+    "FILES:",
+    "- DATA_CONTRACT.json",
+    "- DOC/SYSTEM_RULEBOOK.md",
+    "- DOC/PRO_POLICY.md",
+    "- DOC/forms.schema.json",
+    "- data/theme.json"
+  ].join("\n");
+  document.getElementById("out").value = text;
+}
+</script>
+</body>
+</html>
